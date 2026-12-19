@@ -578,19 +578,20 @@
     <div id="adminDashboardView" class="hidden min-h-screen bg-stone-100">
         <!-- Admin Top Bar -->
         <header class="sticky top-0 z-40 bg-stone-900 text-white shadow-md">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                <div class="flex items-center gap-3">
-                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-stone-900 flex items-center justify-center font-bold">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500 text-stone-900 flex items-center justify-center font-bold shrink-0">
                         <i class="fa-solid fa-gauge-high"></i>
                     </div>
-                    <div>
-                        <h1 class="text-base sm:text-lg font-extrabold leading-none">PK Admin Panel</h1>
-                        <p class="text-[11px] text-stone-400 mt-0.5 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Kalpakancheri, Kavappura
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-lg font-extrabold leading-none truncate">PK Admin Panel</h1>
+                        <p class="text-[11px] text-stone-400 mt-0.5 flex items-center gap-1.5 truncate">
+                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+                            <span id="syncStatusText" class="truncate">Local Mode (This Device Only)</span>
                         </p>
                     </div>
                 </div>
-                <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-crimson-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-crimson-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2 shrink-0">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </button>
@@ -598,6 +599,17 @@
         </header>
 
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Sync Status Banner -->
+            <div id="syncBanner" class="mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="text-xs sm:text-sm">
+                    <p id="syncBannerTitle" class="font-extrabold">Saved on This Device Only</p>
+                    <p id="syncBannerDesc" class="text-amber-800 mt-0.5">Price changes you save right now only update this phone/browser. Connect Firebase in Settings so other phones see price updates automatically.</p>
+                </div>
+                <button type="button" onclick="switchAdminTab('settings')" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition shrink-0">
+                    Configure Live Sync
+                </button>
+            </div>
+
             <!-- Admin Navigation Tabs -->
             <div class="flex flex-wrap items-center gap-2 mb-6 bg-white p-1.5 rounded-2xl border border-stone-200 w-fit shadow-sm">
                 <button type="button" id="adminTabProducts" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow">
@@ -608,7 +620,7 @@
                     <span id="adminOrderCount" class="px-2 py-0.5 rounded-full bg-crimson-100 text-crimson-700 text-xs font-extrabold">0</span>
                 </button>
                 <button type="button" id="adminTabSettings" onclick="switchAdminTab('settings')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2">
-                    <i class="fa-solid fa-gear"></i> Settings
+                    <i class="fa-solid fa-gear"></i> Settings & Sync
                 </button>
             </div>
 
@@ -618,7 +630,7 @@
                     <div class="p-6 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-xl font-extrabold text-stone-900">Manage Prices & Stock</h2>
-                            <p class="text-sm text-stone-500 mt-0.5">Changes saved here update the customer storefront immediately.</p>
+                            <p class="text-sm text-stone-500 mt-0.5">Changes saved here update the storefront immediately.</p>
                         </div>
                         <button type="button" id="saveProductsBtn" onclick="saveAdminProducts()" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> Save Changes
@@ -661,36 +673,75 @@
                 </div>
             </div>
 
-            <!-- TAB 3: SETTINGS (CHANGE ADMIN PASSWORD) -->
+            <!-- TAB 3: SETTINGS & FIREBASE MULTI-DEVICE SYNC -->
             <div id="adminSettingsSection" class="hidden animate-fade-in">
-                <div class="max-w-lg bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
-                    <div class="flex items-center gap-3 mb-6">
-                        <div class="w-11 h-11 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-xl">
-                            <i class="fa-solid fa-key"></i>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Multi-Device Firebase Config Card -->
+                    <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8 space-y-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-stone-900">Multi-Phone Price Sync (Firebase)</h2>
+                                <p class="text-xs text-stone-500 mt-0.5">Paste your Firebase Web config or JSON to sync prices across all devices.</p>
+                            </div>
                         </div>
+
+                        <div class="p-3.5 rounded-2xl bg-cream border border-stone-200 text-xs text-stone-600 space-y-1">
+                            <p class="font-bold text-stone-800">How to enable across all phones:</p>
+                            <p>1. Create a Firestore Database in test mode on Firebase Console.</p>
+                            <p>2. Paste your Firebase config snippet or JSON below and click <strong>Connect & Sync</strong>.</p>
+                            <p>3. You can also paste it into <code class="bg-stone-200 px-1 rounded">FIREBASE_CONFIG</code> in <code class="bg-stone-200 px-1 rounded">index.html</code> before uploading to GitHub.</p>
+                        </div>
+
                         <div>
-                            <h2 class="text-xl font-extrabold text-stone-900">Change Admin Password</h2>
-                            <p class="text-xs text-stone-500 mt-0.5">Update your dashboard login password.</p>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">Firebase Config (JS object or JSON)</label>
+                            <textarea id="firebaseConfigInput" rows="6" placeholder='{\n  "apiKey": "...",\n  "authDomain": "...",\n  "projectId": "...",\n  "storageBucket": "...",\n  "messagingSenderId": "...",\n  "appId": "..."\n}' class="w-full px-4 py-3 rounded-xl border border-stone-300 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+                        </div>
+
+                        <p id="firebaseConfigMsg" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></p>
+
+                        <div class="flex flex-wrap gap-2.5">
+                            <button type="button" id="saveFirebaseConfigBtn" onclick="saveAndConnectFirebase()" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-link"></i> Connect & Sync
+                            </button>
+                            <button type="button" onclick="clearFirebaseConfig()" class="py-3 px-4 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-xs sm:text-sm transition">
+                                Use Local Only
+                            </button>
                         </div>
                     </div>
 
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">Current Password</label>
-                            <input id="currentAdminPass" type="password" placeholder="Enter current password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                    <!-- Change Admin Password Card -->
+                    <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8 h-fit">
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-key"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-xl font-extrabold text-stone-900">Change Admin Password</h2>
+                                <p class="text-xs text-stone-500 mt-0.5">Update your dashboard login password.</p>
+                            </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">New Password</label>
-                            <input id="newAdminPass" type="password" placeholder="Minimum 4 characters" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">Current Password</label>
+                                <input id="currentAdminPass" type="password" placeholder="Enter current password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">New Password</label>
+                                <input id="newAdminPass" type="password" placeholder="Minimum 4 characters" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-stone-600 mb-1">Confirm New Password</label>
+                                <input id="confirmAdminPass" type="password" placeholder="Re-enter new password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                            </div>
+                            <p id="passwordChangeMsg" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></p>
+                            <button type="button" id="savePasswordBtn" onclick="changeAdminPassword()" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-shield-halved"></i> Update Password
+                            </button>
                         </div>
-                        <div>
-                            <label class="block text-xs font-bold text-stone-600 mb-1">Confirm New Password</label>
-                            <input id="confirmAdminPass" type="password" placeholder="Re-enter new password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
-                        </div>
-                        <p id="passwordChangeMsg" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></p>
-                        <button type="button" id="savePasswordBtn" onclick="changeAdminPassword()" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-shield-halved"></i> Update Password
-                        </button>
                     </div>
                 </div>
             </div>
@@ -829,9 +880,23 @@
 
     <!-- ==================== APPLICATION & FIREBASE SCRIPT ==================== -->
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // =========================================================================
+        // PASTE YOUR REAL FIREBASE CONFIG HERE FOR LIVE SYNC ACROSS ALL PHONES
+        // Get these from: Firebase Console -> Project Settings -> Your Apps -> Web
+        // =========================================================================
+        const FIREBASE_CONFIG = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+        // =========================================================================
 
         // Shop Contact & Location Constants
         const SHOP_LOCATION = 'Kalpakancheri, Kavappura';
@@ -841,10 +906,11 @@
         // Default Admin Password - Edit directly here if desired, or change in Admin Settings tab
         const ADMIN_DEFAULT_PASSWORD = 'admin123';
 
-        // Local Storage Keys for reliable offline/preview persistence
+        // Storage Keys
         const ORDERS_STORAGE_KEY = 'pk_chickenstall_orders_v1';
         const PRODUCTS_STORAGE_KEY = 'pk_chickenstall_products_v1';
         const PASS_STORAGE_KEY = 'pk_chickenstall_admin_pass_v1';
+        const FIREBASE_CONFIG_STORAGE_KEY = 'pk_chickenstall_firebase_config_v1';
 
         const DEFAULT_PRODUCTS = [
             { id: 'br_full', name: 'BR Full Chicken (per kg)', category: 'BR', price: 150, inStock: true },
@@ -897,6 +963,60 @@
             }
         }
 
+        function loadSavedFirebaseConfig() {
+            try {
+                const raw = localStorage.getItem(FIREBASE_CONFIG_STORAGE_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                return isValidFirebaseConfig(parsed) ? parsed : null;
+            } catch (_) {
+                return null;
+            }
+        }
+
+        function isValidFirebaseConfig(cfg) {
+            return Boolean(
+                cfg &&
+                typeof cfg === 'object' &&
+                typeof cfg.apiKey === 'string' &&
+                cfg.apiKey.trim() &&
+                cfg.apiKey.trim() !== 'YOUR_API_KEY' &&
+                typeof cfg.projectId === 'string' &&
+                cfg.projectId.trim() &&
+                cfg.projectId.trim() !== 'YOUR_PROJECT_ID'
+            );
+        }
+
+        function parseFirebaseInput(rawText) {
+            const trimmed = (rawText || '').trim();
+            if (!trimmed) return null;
+
+            // Strip optional JS assignment like `const firebaseConfig = { ... };`
+            const withoutAssign = trimmed
+                .replace(/^\s*(?:export\s+)?(?:const|let|var)\s+[A-Za-z0-9_]+\s*=\s*/, '')
+                .replace(/;\s*$/, '')
+                .trim();
+
+            try {
+                const jsonParsed = JSON.parse(withoutAssign);
+                if (isValidFirebaseConfig(jsonParsed)) return jsonParsed;
+            } catch (_) {}
+
+            // Convert unquoted JS object keys into valid JSON
+            const jsonLike = withoutAssign
+                .replace(/\/\/[^\n]*/g, '')
+                .replace(/\/\*[\s\S]*?\*\//g, '')
+                .replace(/([{,]\s*)([A-Za-z0-9_]+)\s*:/g, '$1"$2":')
+                .replace(/'([^'\\]*(?:\\.[^'\\]*)*)'/g, '"$1"')
+                .replace(/,\s*([}\]])/g, '$1');
+
+            const objParsed = JSON.parse(jsonLike);
+            if (!isValidFirebaseConfig(objParsed)) {
+                throw new Error('Config must include valid apiKey and projectId.');
+            }
+            return objParsed;
+        }
+
         // Global Application State
         const state = {
             category: 'BR',
@@ -918,23 +1038,81 @@
             orders: loadSavedOrders(),
             lastOrder: null,
             user: null,
-            adminPassword: loadSavedPassword()
+            adminPassword: loadSavedPassword(),
+            cloudConnected: false,
+            activeProjectId: ''
         };
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'pk-chickenstall-app';
         let db = null;
         let auth = null;
+        let unsubscribers = [];
 
-        async function initFirebase() {
+        function setSyncIndicator(connected, projectId = '') {
+            state.cloudConnected = connected;
+            state.activeProjectId = projectId;
+
+            const dot = document.getElementById('syncStatusDot');
+            const text = document.getElementById('syncStatusText');
+            const title = document.getElementById('syncBannerTitle');
+            const desc = document.getElementById('syncBannerDesc');
+            const banner = document.getElementById('syncBanner');
+
+            if (!dot || !text || !title || !desc || !banner) return;
+
+            if (connected) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0';
+                text.textContent = `Live Cloud Synced (${projectId || 'Firebase'})`;
+                banner.className = 'mb-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                title.textContent = 'Live Multi-Device Sync Active';
+                desc.className = 'text-emerald-800 mt-0.5';
+                desc.textContent = `Connected to Firebase (${projectId}). Price changes and orders sync across phones in real time.`;
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0';
+                text.textContent = 'Local Mode (This Device Only)';
+                banner.className = 'mb-6 p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+                title.textContent = 'Saved on This Device Only';
+                desc.className = 'text-amber-800 mt-0.5';
+                desc.textContent = 'Price changes you save right now only update this phone/browser. Connect Firebase in Settings & Sync so other phones see price updates automatically.';
+            }
+        }
+
+        function cleanupListeners() {
+            unsubscribers.forEach(fn => {
+                try { if (typeof fn === 'function') fn(); } catch (_) {}
+            });
+            unsubscribers = [];
+        }
+
+        function resolveFirebaseConfig() {
+            if (typeof __firebase_config !== 'undefined') {
+                try {
+                    const envCfg = JSON.parse(__firebase_config);
+                    if (isValidFirebaseConfig(envCfg)) return envCfg;
+                } catch (_) {}
+            }
+            const storedCfg = loadSavedFirebaseConfig();
+            if (storedCfg) return storedCfg;
+            if (isValidFirebaseConfig(FIREBASE_CONFIG)) return FIREBASE_CONFIG;
+            return null;
+        }
+
+        async function initFirebase(explicitConfig = null) {
             renderAll();
             renderAdminOrders();
+            cleanupListeners();
+
+            const firebaseConfig = explicitConfig || resolveFirebaseConfig();
+            if (!firebaseConfig) {
+                setSyncIndicator(false);
+                return false;
+            }
 
             try {
-                if (typeof __firebase_config === 'undefined') {
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
+                const appName = explicitConfig
+                    ? `pk_sync_${Date.now()}`
+                    : (getApps().length ? '[DEFAULT]' : 'pk_chickenstall_default');
+                const app = initializeApp(firebaseConfig, appName);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
@@ -944,11 +1122,16 @@
                     await signInAnonymously(auth);
                 }
                 state.user = auth.currentUser;
-                if (!state.user) return;
+                if (!state.user) {
+                    setSyncIndicator(false);
+                    return false;
+                }
+
+                setSyncIndicator(true, firebaseConfig.projectId || '');
 
                 // Real-time Products listener
                 const productsCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
-                onSnapshot(productsCol, async (snapshot) => {
+                const unsubProducts = onSnapshot(productsCol, async (snapshot) => {
                     if (snapshot.empty) {
                         for (const prod of state.products) {
                             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod);
@@ -965,11 +1148,13 @@
                     }
                 }, (error) => {
                     console.warn("Firestore products listener fallback:", error);
+                    setSyncIndicator(false);
                 });
+                unsubscribers.push(unsubProducts);
 
                 // Real-time Orders listener (merged with local orders so nothing is ever lost)
                 const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
-                onSnapshot(ordersCol, (snapshot) => {
+                const unsubOrders = onSnapshot(ordersCol, (snapshot) => {
                     const cloudOrders = [];
                     snapshot.forEach(d => cloudOrders.push({ firestoreId: d.id, ...d.data() }));
 
@@ -985,10 +1170,11 @@
                 }, (error) => {
                     console.warn("Firestore orders listener fallback:", error);
                 });
+                unsubscribers.push(unsubOrders);
 
                 // Real-time Admin Password settings listener
                 const adminSettingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
-                onSnapshot(adminSettingsDoc, (docSnap) => {
+                const unsubSettings = onSnapshot(adminSettingsDoc, (docSnap) => {
                     if (docSnap.exists() && docSnap.data().password) {
                         state.adminPassword = docSnap.data().password;
                         try { localStorage.setItem(PASS_STORAGE_KEY, state.adminPassword); } catch (_) {}
@@ -996,9 +1182,13 @@
                 }, (error) => {
                     console.warn("Firestore settings listener fallback:", error);
                 });
+                unsubscribers.push(unsubSettings);
 
+                return true;
             } catch (err) {
                 console.warn("Firebase initialization skipped or offline:", err);
+                setSyncIndicator(false);
+                return false;
             }
         }
 
@@ -1588,7 +1778,72 @@
                 sSec.classList.remove('hidden');
                 const msg = document.getElementById('passwordChangeMsg');
                 if (msg) msg.classList.add('hidden');
+                const fbMsg = document.getElementById('firebaseConfigMsg');
+                if (fbMsg) fbMsg.classList.add('hidden');
+                const fbInput = document.getElementById('firebaseConfigInput');
+                const savedCfg = loadSavedFirebaseConfig() || (isValidFirebaseConfig(FIREBASE_CONFIG) ? FIREBASE_CONFIG : null);
+                if (fbInput && savedCfg && !fbInput.value.trim()) {
+                    fbInput.value = JSON.stringify(savedCfg, null, 2);
+                }
             }
+        };
+
+        function showFirebaseConfigMsg(text, isError = true) {
+            const msg = document.getElementById('firebaseConfigMsg');
+            if (!msg) return;
+            msg.textContent = text;
+            msg.className = isError
+                ? 'text-xs font-semibold rounded-lg px-3 py-2 text-crimson-700 bg-crimson-50 border border-crimson-200'
+                : 'text-xs font-semibold rounded-lg px-3 py-2 text-emerald-700 bg-emerald-50 border border-emerald-200';
+            msg.classList.remove('hidden');
+        }
+
+        window.saveAndConnectFirebase = async () => {
+            const raw = document.getElementById('firebaseConfigInput').value;
+            const btn = document.getElementById('saveFirebaseConfigBtn');
+            let parsedCfg;
+
+            try {
+                parsedCfg = parseFirebaseInput(raw);
+            } catch (err) {
+                showFirebaseConfigMsg(err.message || 'Invalid Firebase configuration format.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Connecting...';
+
+            try {
+                localStorage.setItem(FIREBASE_CONFIG_STORAGE_KEY, JSON.stringify(parsedCfg));
+                const ok = await initFirebase(parsedCfg);
+                if (ok && db && state.user) {
+                    for (const prod of state.products) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod, { merge: true });
+                    }
+                    showFirebaseConfigMsg(`Connected to ${parsedCfg.projectId}! Prices will now sync across devices.`, false);
+                    showToast('Live Cloud Sync Connected!');
+                } else {
+                    showFirebaseConfigMsg('Saved config, but could not connect to Firestore. Check your project keys and Firestore rules.', true);
+                }
+            } catch (e) {
+                console.warn('Firebase connect error:', e);
+                showFirebaseConfigMsg('Connection failed. Verify your Firebase config and Firestore database.', true);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-link"></i> Connect & Sync';
+            }
+        };
+
+        window.clearFirebaseConfig = async () => {
+            try { localStorage.removeItem(FIREBASE_CONFIG_STORAGE_KEY); } catch (_) {}
+            document.getElementById('firebaseConfigInput').value = '';
+            cleanupListeners();
+            db = null;
+            auth = null;
+            state.user = null;
+            setSyncIndicator(false);
+            showFirebaseConfigMsg('Switched to Local Mode (saved on this device only).', false);
+            showToast('Local Mode Enabled');
         };
 
         window.changeAdminPassword = async () => {
@@ -1701,11 +1956,13 @@
                     for (const prod of updatedList) {
                         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod, { merge: true });
                     }
+                    showToast('Prices & Stock Synced to Cloud!');
+                } else {
+                    showToast('Saved on This Device (Local Mode)');
                 }
-                showToast('Prices & Stock Updated!');
             } catch (e) {
                 console.warn("Products cloud sync warning:", e);
-                showToast('Prices & Stock Updated!');
+                showToast('Saved Locally');
             } finally {
                 btn.disabled = false;
                 btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
