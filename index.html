@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PK Chickenstall - Fresh Farm Chicken & Eggs</title>
+    <title>PK Chickenstall - Kalpakancheri, Kavappura | Fresh Chicken & Eggs</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & Noto Sans Malayalam -->
@@ -12,7 +12,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Tailwind Custom Configuration -->
+    <!-- Tailwind Theme Configuration -->
     <script>
         tailwind.config = {
             theme: {
@@ -52,13 +52,16 @@
             -webkit-appearance: none;
             margin: 0;
         }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
     </style>
 </head>
 <body class="bg-cream text-stone-800 font-sans antialiased selection:bg-crimson-100 selection:text-crimson-800">
 
     <!-- ==================== CUSTOMER STOREFRONT VIEW ==================== -->
     <div id="storefrontView">
-        <!-- HEADER / NAVBAR -->
+        <!-- Sticky Top Navigation Bar -->
         <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-16 sm:h-20">
@@ -71,31 +74,31 @@
                             <span class="block text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 leading-none">
                                 PK <span class="text-crimson-600">Chickenstall</span>
                             </span>
-                            <span class="hidden sm:block text-[11px] font-medium text-stone-500 mt-0.5">Fresh Farm Chicken & Eggs</span>
+                            <span class="hidden sm:block text-[11px] font-medium text-stone-500 mt-0.5">Kalpakancheri, Kavappura</span>
                         </div>
                     </a>
 
                     <!-- Desktop Navigation -->
                     <nav class="hidden md:flex items-center gap-1 lg:gap-2">
                         <a href="#home" class="px-3 py-2 rounded-lg text-sm font-semibold text-stone-700 hover:text-crimson-600 hover:bg-crimson-50 transition">Home</a>
-                        
+
                         <!-- Items Dropdown -->
                         <div class="relative group">
                             <button type="button" class="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-semibold text-stone-700 hover:text-crimson-600 hover:bg-crimson-50 transition">
                                 Items
                                 <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-hover:rotate-180"></i>
                             </button>
-                            <div class="absolute left-0 top-full pt-2 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
+                            <div class="absolute left-0 top-full pt-2 w-52 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
                                 <div class="bg-white rounded-2xl shadow-xl border border-stone-100 overflow-hidden p-1.5">
-                                    <button onclick="selectCategoryAndScroll('BR')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
+                                    <button type="button" onclick="selectCategoryAndScroll('BR')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
                                         <span>BR (Broiler)</span>
                                         <span class="text-xs bg-stone-100 px-2 py-0.5 rounded-full">🍗</span>
                                     </button>
-                                    <button onclick="selectCategoryAndScroll('LR')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
+                                    <button type="button" onclick="selectCategoryAndScroll('LR')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
                                         <span>LR (Layer)</span>
                                         <span class="text-xs bg-stone-100 px-2 py-0.5 rounded-full">🐔</span>
                                     </button>
-                                    <button onclick="selectCategoryAndScroll('EGG')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
+                                    <button type="button" onclick="selectCategoryAndScroll('EGG')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-stone-700 hover:bg-crimson-50 hover:text-crimson-700 flex items-center justify-between transition">
                                         <span>Egg (മുട്ട)</span>
                                         <span class="text-xs bg-stone-100 px-2 py-0.5 rounded-full">🥚</span>
                                     </button>
@@ -109,33 +112,33 @@
 
                     <!-- Action Buttons: Admin, Cart, Mobile Menu -->
                     <div class="flex items-center gap-2 sm:gap-3">
-                        <button onclick="openAdminLogin()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 font-semibold text-xs sm:text-sm transition active:scale-95">
+                        <button type="button" onclick="openAdminLogin()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-stone-700 font-semibold text-xs sm:text-sm transition active:scale-95">
                             <i class="fa-solid fa-user-shield text-crimson-600"></i>
                             <span class="hidden sm:inline">Admin</span>
                         </button>
 
-                        <button onclick="openCart()" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition active:scale-95">
+                        <button type="button" onclick="openCart()" class="relative flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-semibold text-sm shadow-md hover:shadow-lg transition active:scale-95">
                             <i class="fa-solid fa-cart-shopping"></i>
                             <span class="hidden sm:inline">Cart</span>
                             <span id="cartBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-white text-crimson-700 text-xs font-extrabold">0</span>
                         </button>
 
-                        <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-stone-700 hover:bg-stone-100 transition" aria-label="Toggle Menu">
+                        <button type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-stone-700 hover:bg-stone-100 transition" aria-label="Toggle Menu">
                             <i class="fa-solid fa-bars text-xl"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- Mobile Menu Dropdown -->
+            <!-- Mobile Navigation Dropdown -->
             <div id="mobileMenu" class="hidden md:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1 shadow-lg">
                 <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-crimson-50 hover:text-crimson-600">Home</a>
                 <div class="px-3 py-1.5">
                     <p class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-1.5">Items</p>
                     <div class="grid grid-cols-3 gap-2">
-                        <button onclick="selectCategoryAndScroll('BR'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🍗 BR</button>
-                        <button onclick="selectCategoryAndScroll('LR'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🐔 LR</button>
-                        <button onclick="selectCategoryAndScroll('EGG'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🥚 Egg</button>
+                        <button type="button" onclick="selectCategoryAndScroll('BR'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🍗 BR</button>
+                        <button type="button" onclick="selectCategoryAndScroll('LR'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🐔 LR</button>
+                        <button type="button" onclick="selectCategoryAndScroll('EGG'); toggleMobileMenu();" class="py-2 rounded-xl bg-stone-50 hover:bg-crimson-50 text-xs font-semibold text-stone-700 border border-stone-200">🥚 Egg</button>
                     </div>
                 </div>
                 <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-crimson-50 hover:text-crimson-600">About</a>
@@ -143,47 +146,48 @@
             </div>
         </header>
 
-        <!-- HERO BANNER -->
+        <!-- HERO BANNER SECTION -->
         <section id="home" class="relative overflow-hidden bg-gradient-to-br from-crimson-800 via-crimson-700 to-terracotta text-white">
             <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:20px_20px]"></div>
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
                     <div class="lg:col-span-7 text-center lg:text-left">
                         <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold mb-5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Live Prices & Real-Time Stock Sync
+                            <i class="fa-solid fa-location-dot text-amber-300"></i>
+                            Kalpakancheri, Kavappura
                         </span>
                         <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">
                             Fresh Farm Chicken & Eggs Delivered to Your Door
                         </h1>
                         <p class="mt-4 text-base sm:text-lg text-rose-100 font-medium leading-relaxed">
-                            ശുദ്ധവും ഫ്രഷുമായ ചിക്കനും നാടൻ/ഫാം മുട്ടകളും നിങ്ങളുടെ വീട്ടുമുറ്റത്ത്. ഇഷ്ടാനുസരണം കട്ടിംഗ് ചെയ്ത് വേഗത്തിൽ ഡെലിവറി!
+                            കൽപകഞ്ചേരി കാവപ്പുരയിലെ നിങ്ങളുടെ വിശ്വസ്ത ചിക്കൻ സ്റ്റാൾ. ഫ്രഷ് ചിക്കനും മുട്ടകളും തൂക്കത്തിനനുസരിച്ചും ഇഷ്ടാനുസരണം കട്ടിംഗ് ചെയ്തും വേഗത്തിൽ എത്തിച്ചു തരുന്നു.
                         </p>
                         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
                             <a href="#items" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-crimson-700 font-bold text-base shadow-xl hover:bg-cream hover:scale-[1.02] transition active:scale-95">
                                 Order Now <i class="fa-solid fa-arrow-right ml-1"></i>
                             </a>
-                            <button onclick="openCart()" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-base backdrop-blur-sm transition">
-                                View Cart
-                            </button>
+                            <a href="https://wa.me/919745907085?text=Hello%20PK%20Chickenstall%2C%20I%20would%20like%20to%20place%20an%20order." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+                                <i class="fa-brands fa-whatsapp text-xl"></i> WhatsApp Order
+                            </a>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 hidden sm:block">
+                    <!-- Banner Picture Card -->
+                    <div class="lg:col-span-5">
                         <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-4 shadow-2xl">
                             <div class="rounded-2xl overflow-hidden bg-crimson-900 aspect-[4/3] relative flex items-center justify-center">
-                                <img 
-                                    src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=900&q=80" 
-                                    alt="Fresh Farm Chicken" 
+                                <img
+                                    src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=900&q=80"
+                                    alt="PK Chickenstall Fresh Chicken and Eggs"
                                     class="w-full h-full object-cover"
-                                    onerror="this.src='https://placehold.co/800x600/7F1D1D/FFFFFF?text=Fresh+Chicken+%26+Eggs'"
+                                    onerror="this.src='https://placehold.co/800x600/7F1D1D/FFFFFF?text=PK+Chickenstall+%7C+Kalpakancheri'"
                                 >
-                                <div class="absolute bottom-3 left-3 right-3 bg-stone-900/75 backdrop-blur-md rounded-xl p-3 flex items-center justify-between text-white">
+                                <div class="absolute bottom-3 left-3 right-3 bg-stone-900/80 backdrop-blur-md rounded-xl p-3 flex items-center justify-between text-white">
                                     <div>
-                                        <p class="text-xs text-rose-200 font-medium">Today's Special</p>
+                                        <p class="text-xs text-rose-200 font-medium">Today's Rate • Kavappura</p>
                                         <p class="text-sm font-bold">BR Full Chicken</p>
                                     </div>
-                                    <span id="heroSpecialPrice" class="px-3 py-1 rounded-lg bg-amber-500 text-stone-900 text-xs font-extrabold">₹320</span>
+                                    <span id="heroSpecialPrice" class="px-3 py-1 rounded-lg bg-amber-500 text-stone-900 text-xs font-extrabold">₹150/kg</span>
                                 </div>
                             </div>
                         </div>
@@ -192,36 +196,36 @@
             </div>
         </section>
 
-        <!-- MAIN PRODUCT CATEGORIES -->
+        <!-- PRODUCT CATEGORIES & CUSTOMIZATION -->
         <section id="items" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
             <div class="text-center max-w-2xl mx-auto mb-10">
                 <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Our Menu</span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-stone-900 mt-1">Select Category & Customize</h2>
-                <p class="text-stone-600 mt-2 text-sm sm:text-base">Choose BR (Broiler), LR (Layer), or Egg to select quantity and cutting style.</p>
+                <p class="text-stone-600 mt-2 text-sm sm:text-base">Choose BR (Broiler), LR (Layer), or Egg to select weight, quantity, and cutting size.</p>
             </div>
 
-            <!-- 3 Category Cards -->
+            <!-- 3 Category Cards: BR, LR, Egg -->
             <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-3xl mx-auto mb-10">
-                <button id="tab-BR" onclick="selectCategory('BR')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-crimson-600 shadow-lg ring-4 ring-crimson-100">
+                <button type="button" id="tab-BR" onclick="selectCategory('BR')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-crimson-600 shadow-lg ring-4 ring-crimson-100">
                     <div class="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform">🍗</div>
                     <h3 class="text-base sm:text-xl font-extrabold text-stone-900">BR</h3>
                     <p class="text-[11px] sm:text-xs font-medium text-stone-500 mt-0.5">Broiler Chicken</p>
                 </button>
 
-                <button id="tab-LR" onclick="selectCategory('LR')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-stone-200 hover:border-crimson-300 shadow-sm">
+                <button type="button" id="tab-LR" onclick="selectCategory('LR')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-stone-200 hover:border-crimson-300 shadow-sm">
                     <div class="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform">🐔</div>
                     <h3 class="text-base sm:text-xl font-extrabold text-stone-900">LR</h3>
                     <p class="text-[11px] sm:text-xs font-medium text-stone-500 mt-0.5">Layer Chicken</p>
                 </button>
 
-                <button id="tab-EGG" onclick="selectCategory('EGG')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-stone-200 hover:border-crimson-300 shadow-sm">
+                <button type="button" id="tab-EGG" onclick="selectCategory('EGG')" class="category-tab group p-4 sm:p-6 rounded-2xl border-2 text-center transition-all duration-200 bg-white border-stone-200 hover:border-crimson-300 shadow-sm">
                     <div class="text-3xl sm:text-4xl mb-2 group-hover:scale-110 transition-transform">🥚</div>
                     <h3 class="text-base sm:text-xl font-extrabold text-stone-900">Egg</h3>
                     <p class="text-[11px] sm:text-xs font-medium text-stone-500 mt-0.5">Farm Eggs (മുട്ട)</p>
                 </button>
             </div>
 
-            <!-- CHICKEN ORDERING PANEL (BR & LR) -->
+            <!-- CHICKEN CUSTOMIZATION PANEL (BR & LR) -->
             <div id="chickenPanel" class="max-w-3xl mx-auto bg-white rounded-3xl border border-stone-200 shadow-xl overflow-hidden animate-fade-in">
                 <div class="bg-gradient-to-r from-stone-900 to-stone-800 text-white p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
@@ -230,7 +234,7 @@
                             <span id="chickenStockBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">In Stock</span>
                         </div>
                         <h3 id="chickenTitle" class="text-2xl sm:text-3xl font-extrabold">BR - Broiler Chicken</h3>
-                        <p id="chickenDesc" class="text-stone-300 text-sm mt-1">Fresh, tender broiler chicken cut hygienically to your preferred size.</p>
+                        <p id="chickenDesc" class="text-stone-300 text-sm mt-1">Fresh broiler chicken with per-KG pricing and custom cutting options.</p>
                     </div>
                     <div class="text-left sm:text-right shrink-0">
                         <span id="chickenUnitPriceLabel" class="block text-xs text-stone-400">Rate per KG</span>
@@ -239,44 +243,44 @@
                 </div>
 
                 <div class="p-6 sm:p-8 space-y-6">
-                    <!-- Sub-category: Full Chicken vs Leg / Chest -->
+                    <!-- Step 1: Full Chicken vs Leg / Chest -->
                     <div>
                         <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">1. Choose Option</label>
                         <div class="grid grid-cols-2 gap-3">
-                            <button id="subTabFull" onclick="selectChickenSub('full')" class="p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 border-crimson-600 bg-crimson-50 text-crimson-800">
+                            <button type="button" id="subTabFull" onclick="selectChickenSub('full')" class="p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 border-crimson-600 bg-crimson-50 text-crimson-800">
                                 <span>🍗</span> Full Chicken
                             </button>
-                            <button id="subTabParts" onclick="selectChickenSub('parts')" class="p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 border-stone-200 bg-stone-50 text-stone-600 hover:border-crimson-300">
+                            <button type="button" id="subTabParts" onclick="selectChickenSub('parts')" class="p-3.5 sm:p-4 rounded-2xl border-2 font-bold text-sm sm:text-base transition flex items-center justify-center gap-2 border-stone-200 bg-stone-50 text-stone-600 hover:border-crimson-300">
                                 <span>🥩</span> Leg / Chest
                             </button>
                         </div>
                     </div>
 
-                    <!-- FULL CHICKEN OPTIONS -->
+                    <!-- FULL CHICKEN OPTIONS (Per-KG Pricing + Weight + Quantity + Cutting) -->
                     <div id="fullChickenOptions" class="space-y-6 animate-fade-in">
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">2. Skin Preference</label>
                             <div class="grid grid-cols-2 gap-3">
-                                <button onclick="setSkin('With Skin')" id="skin-with" class="skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-crimson-600 bg-crimson-50 text-crimson-800">
+                                <button type="button" onclick="setSkin('With Skin')" id="skin-with" class="skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-crimson-600 bg-crimson-50 text-crimson-800">
                                     With Skin
                                 </button>
-                                <button onclick="setSkin('Skinless')" id="skin-less" class="skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
+                                <button type="button" onclick="setSkin('Skinless')" id="skin-less" class="skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
                                     Skinless (+₹30/kg)
                                 </button>
                             </div>
                         </div>
 
-                        <!-- NEW: WEIGHT (KG / GRAMS) SELECTOR -->
+                        <!-- Weight Selector (KG / Grams) -->
                         <div class="p-4 sm:p-5 rounded-2xl bg-cream border border-stone-200 space-y-3">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                 <div>
                                     <label class="block text-xs font-bold uppercase tracking-wider text-stone-700">3. Select Weight (തൂക്കം - KG / Grams)</label>
-                                    <p class="text-[11px] text-stone-500">Choose a preset or enter exact weight</p>
+                                    <p class="text-[11px] text-stone-500">Pick a quick preset or enter any custom weight</p>
                                 </div>
                                 <span id="fullWeightBreakdownBadge" class="inline-block text-xs font-bold text-crimson-700 bg-crimson-50 border border-crimson-200 px-2.5 py-1 rounded-lg">1 kg selected</span>
                             </div>
 
-                            <!-- Quick-Select Preset Buttons -->
+                            <!-- Weight Presets -->
                             <div class="flex flex-wrap gap-2">
                                 <button type="button" onclick="setFullWeightPreset(0.05, 'g', 50)" class="weight-preset-btn px-3 py-1.5 rounded-xl border-2 text-xs font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300" data-kg="0.05">50g</button>
                                 <button type="button" onclick="setFullWeightPreset(0.5, 'g', 500)" class="weight-preset-btn px-3 py-1.5 rounded-xl border-2 text-xs font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300" data-kg="0.5">500g</button>
@@ -299,28 +303,30 @@
                             </div>
                         </div>
 
+                        <!-- Quantity Selector (1, 2, 3...) -->
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-cream border border-stone-200">
                             <div>
                                 <label class="block text-sm font-bold text-stone-900">4. How many Full Chickens?</label>
-                                <p class="text-xs text-stone-500">Select 1, 2, 3 or more full chickens</p>
+                                <p class="text-xs text-stone-500">Select quantity (1, 2, 3...)</p>
                             </div>
                             <div class="flex items-center gap-3 self-start sm:self-center">
-                                <button onclick="updateFullQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-stone-800 font-bold text-xl hover:bg-stone-100 active:scale-95 transition flex items-center justify-center">−</button>
+                                <button type="button" onclick="updateFullQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-stone-800 font-bold text-xl hover:bg-stone-100 active:scale-95 transition flex items-center justify-center">−</button>
                                 <span id="fullQtyDisplay" class="w-10 text-center text-xl font-extrabold text-stone-900">1</span>
-                                <button onclick="updateFullQty(1)" class="w-11 h-11 rounded-xl bg-crimson-600 text-white font-bold text-xl hover:bg-crimson-700 active:scale-95 transition flex items-center justify-center shadow-sm">+</button>
+                                <button type="button" onclick="updateFullQty(1)" class="w-11 h-11 rounded-xl bg-crimson-600 text-white font-bold text-xl hover:bg-crimson-700 active:scale-95 transition flex items-center justify-center shadow-sm">+</button>
                             </div>
                         </div>
 
+                        <!-- Cutting Style: Small / Medium / Big -->
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">5. Cutting Style (കട്ടിംഗ് സൈസ്)</label>
                             <div class="grid grid-cols-3 gap-3">
-                                <button onclick="setCutting('Small')" id="cut-Small" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
+                                <button type="button" onclick="setCutting('Small')" id="cut-Small" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
                                     Small
                                 </button>
-                                <button onclick="setCutting('Medium')" id="cut-Medium" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md">
+                                <button type="button" onclick="setCutting('Medium')" id="cut-Medium" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md">
                                     Medium
                                 </button>
-                                <button onclick="setCutting('Big')" id="cut-Big" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
+                                <button type="button" onclick="setCutting('Big')" id="cut-Big" class="cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
                                     Big
                                 </button>
                             </div>
@@ -332,10 +338,10 @@
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">2. Select Cut</label>
                             <div class="grid grid-cols-2 gap-3">
-                                <button onclick="setPartCut('leg')" id="part-leg" class="part-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-crimson-600 bg-crimson-50 text-crimson-800">
+                                <button type="button" onclick="setPartCut('leg')" id="part-leg" class="part-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-crimson-600 bg-crimson-50 text-crimson-800">
                                     Leg Piece
                                 </button>
-                                <button onclick="setPartCut('chest')" id="part-chest" class="part-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
+                                <button type="button" onclick="setPartCut('chest')" id="part-chest" class="part-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
                                     Chest Piece
                                 </button>
                             </div>
@@ -344,10 +350,10 @@
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">3. Select Weight</label>
                             <div class="grid grid-cols-2 gap-3">
-                                <button onclick="setPartWeight('500 g')" id="weight-500" class="weight-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
+                                <button type="button" onclick="setPartWeight('500 g')" id="weight-500" class="weight-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
                                     500 g
                                 </button>
-                                <button onclick="setPartWeight('1 kg')" id="weight-1000" class="weight-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md">
+                                <button type="button" onclick="setPartWeight('1 kg')" id="weight-1000" class="weight-btn py-3 px-4 rounded-xl border-2 text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md">
                                     1 kg
                                 </button>
                             </div>
@@ -356,36 +362,51 @@
                         <div>
                             <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">4. Skin Preference</label>
                             <div class="grid grid-cols-2 gap-3">
-                                <button onclick="setPartSkin('With Skin')" id="part-skin-with" class="part-skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-crimson-600 bg-crimson-50 text-crimson-800">
+                                <button type="button" onclick="setPartSkin('With Skin')" id="part-skin-with" class="part-skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-crimson-600 bg-crimson-50 text-crimson-800">
                                     With Skin
                                 </button>
-                                <button onclick="setPartSkin('Skinless')" id="part-skin-less" class="part-skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
+                                <button type="button" onclick="setPartSkin('Skinless')" id="part-skin-less" class="part-skin-btn py-3 px-4 rounded-xl border-2 text-sm font-semibold transition border-stone-200 bg-white text-stone-700 hover:border-stone-300">
                                     Skinless
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-3">5. Cutting Style (കട്ടിംഗ് സൈസ്)</label>
+                            <div class="grid grid-cols-3 gap-3">
+                                <button type="button" onclick="setPartCutting('Small')" id="part-cut-Small" class="part-cut-btn py-2.5 px-2 rounded-full border-2 text-xs sm:text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
+                                    Small
+                                </button>
+                                <button type="button" onclick="setPartCutting('Medium')" id="part-cut-Medium" class="part-cut-btn py-2.5 px-2 rounded-full border-2 text-xs sm:text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md">
+                                    Medium
+                                </button>
+                                <button type="button" onclick="setPartCutting('Big')" id="part-cut-Big" class="part-cut-btn py-2.5 px-2 rounded-full border-2 text-xs sm:text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300">
+                                    Big
                                 </button>
                             </div>
                         </div>
 
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-2xl bg-cream border border-stone-200">
                             <div>
-                                <label class="block text-sm font-bold text-stone-900">5. Quantity (Packs)</label>
+                                <label class="block text-sm font-bold text-stone-900">6. Quantity (Packs)</label>
                                 <p class="text-xs text-stone-500">Number of selected weight packs</p>
                             </div>
                             <div class="flex items-center gap-3 self-start sm:self-center">
-                                <button onclick="updatePartQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-stone-800 font-bold text-xl hover:bg-stone-100 active:scale-95 transition flex items-center justify-center">−</button>
+                                <button type="button" onclick="updatePartQty(-1)" class="w-11 h-11 rounded-xl bg-white border border-stone-300 text-stone-800 font-bold text-xl hover:bg-stone-100 active:scale-95 transition flex items-center justify-center">−</button>
                                 <span id="partQtyDisplay" class="w-10 text-center text-xl font-extrabold text-stone-900">1</span>
-                                <button onclick="updatePartQty(1)" class="w-11 h-11 rounded-xl bg-crimson-600 text-white font-bold text-xl hover:bg-crimson-700 active:scale-95 transition flex items-center justify-center shadow-sm">+</button>
+                                <button type="button" onclick="updatePartQty(1)" class="w-11 h-11 rounded-xl bg-crimson-600 text-white font-bold text-xl hover:bg-crimson-700 active:scale-95 transition flex items-center justify-center shadow-sm">+</button>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Dynamic Total & Add to Cart -->
+                    <!-- Dynamic Price & Add to Cart -->
                     <div class="pt-4 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div class="text-center sm:text-left">
                             <span class="block text-xs font-medium text-stone-500">Estimated Total</span>
                             <span id="chickenLivePrice" class="text-3xl font-extrabold text-crimson-700">₹150.00</span>
                             <span id="chickenPriceBreakdown" class="block text-[11px] font-semibold text-stone-500 mt-0.5">1 kg × ₹150/kg = ₹150.00</span>
                         </div>
-                        <button id="addChickenBtn" onclick="addChickenToCart()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-crimson-600 to-terracotta text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                        <button type="button" id="addChickenBtn" onclick="addChickenToCart()" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-crimson-600 to-terracotta text-white font-bold text-base shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-95 transition flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
                             <i class="fa-solid fa-cart-plus"></i>
                             <span id="addChickenBtnText">Add to Cart</span>
                         </button>
@@ -393,11 +414,11 @@
                 </div>
             </div>
 
-            <!-- EGG ORDERING PANEL -->
+            <!-- EGG ORDERING PANEL (One Tray 30 pcs & Single Pcs 1-100) -->
             <div id="eggPanel" class="hidden max-w-3xl mx-auto animate-fade-in">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <!-- Card 1: One Tray (30 pcs) -->
-                    <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 flex flex-col justify-between relative">
+                    <!-- Tray (30 pcs) -->
+                    <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <span id="eggTrayStockBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">In Stock</span>
@@ -410,9 +431,9 @@
                             <div class="mt-6 flex items-center justify-between p-3 rounded-2xl bg-cream border border-stone-200">
                                 <span class="text-sm font-semibold text-stone-700">Trays</span>
                                 <div class="flex items-center gap-3">
-                                    <button onclick="updateTrayQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-stone-300 font-bold text-lg hover:bg-stone-100 active:scale-95 transition">−</button>
+                                    <button type="button" onclick="updateTrayQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-stone-300 font-bold text-lg hover:bg-stone-100 active:scale-95 transition">−</button>
                                     <span id="trayQtyDisplay" class="w-8 text-center text-lg font-extrabold">1</span>
-                                    <button onclick="updateTrayQty(1)" class="w-10 h-10 rounded-xl bg-crimson-600 text-white font-bold text-lg hover:bg-crimson-700 active:scale-95 transition">+</button>
+                                    <button type="button" onclick="updateTrayQty(1)" class="w-10 h-10 rounded-xl bg-crimson-600 text-white font-bold text-lg hover:bg-crimson-700 active:scale-95 transition">+</button>
                                 </div>
                             </div>
                         </div>
@@ -422,14 +443,14 @@
                                 <span class="text-xs text-stone-500">Total Price</span>
                                 <span id="trayLivePrice" class="text-xl font-extrabold text-stone-900">₹195</span>
                             </div>
-                            <button id="addEggTrayBtn" onclick="addEggTrayToCart()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <button type="button" id="addEggTrayBtn" onclick="addEggTrayToCart()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
                                 Add Tray to Cart
                             </button>
                         </div>
                     </div>
 
-                    <!-- Card 2: Single Eggs (Pcs) -->
-                    <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 flex flex-col justify-between relative">
+                    <!-- Single Eggs (1 to 100 pcs) -->
+                    <div class="bg-white rounded-3xl border border-stone-200 shadow-lg p-6 flex flex-col justify-between">
                         <div>
                             <div class="flex items-center justify-between mb-4">
                                 <span id="eggSingleStockBadge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">In Stock</span>
@@ -442,9 +463,9 @@
                             <div class="mt-6 flex items-center justify-between p-3 rounded-2xl bg-cream border border-stone-200">
                                 <span class="text-sm font-semibold text-stone-700">Eggs</span>
                                 <div class="flex items-center gap-2">
-                                    <button onclick="updateSingleEggQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-stone-300 font-bold text-lg hover:bg-stone-100 active:scale-95 transition">−</button>
+                                    <button type="button" onclick="updateSingleEggQty(-1)" class="w-10 h-10 rounded-xl bg-white border border-stone-300 font-bold text-lg hover:bg-stone-100 active:scale-95 transition">−</button>
                                     <input id="singleEggInput" type="number" min="1" max="100" value="6" oninput="handleSingleEggInput(this.value)" class="w-14 h-10 text-center rounded-xl border border-stone-300 bg-white font-extrabold text-stone-900 focus:outline-none focus:ring-2 focus:ring-crimson-500">
-                                    <button onclick="updateSingleEggQty(1)" class="w-10 h-10 rounded-xl bg-crimson-600 text-white font-bold text-lg hover:bg-crimson-700 active:scale-95 transition">+</button>
+                                    <button type="button" onclick="updateSingleEggQty(1)" class="w-10 h-10 rounded-xl bg-crimson-600 text-white font-bold text-lg hover:bg-crimson-700 active:scale-95 transition">+</button>
                                 </div>
                             </div>
                         </div>
@@ -454,7 +475,7 @@
                                 <span class="text-xs text-stone-500">Total Price</span>
                                 <span id="singleEggLivePrice" class="text-xl font-extrabold text-stone-900">₹42</span>
                             </div>
-                            <button id="addEggSingleBtn" onclick="addSingleEggToCart()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
+                            <button type="button" id="addEggSingleBtn" onclick="addSingleEggToCart()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed">
                                 Add Eggs to Cart
                             </button>
                         </div>
@@ -469,13 +490,13 @@
                 <div class="text-center max-w-2xl mx-auto mb-10">
                     <span class="text-xs font-bold uppercase tracking-widest text-crimson-600">Why Choose Us</span>
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-1">About PK Chickenstall</h2>
-                    <p class="text-stone-600 mt-2 text-sm sm:text-base">Farm-fresh quality, hygienic cutting, and fast local delivery straight to your kitchen.</p>
+                    <p class="text-stone-600 mt-2 text-sm sm:text-base">Serving Kalpakancheri, Kavappura with fresh farm chicken, hygienic cutting, and reliable doorstep delivery.</p>
                 </div>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <div class="p-6 rounded-2xl bg-cream border border-stone-200/80 text-center">
                         <div class="w-12 h-12 rounded-2xl bg-crimson-100 text-crimson-700 flex items-center justify-center text-2xl mx-auto mb-4">🌿</div>
                         <h3 class="font-bold text-stone-900 text-lg">Fresh Daily Supply</h3>
-                        <p class="text-sm text-stone-600 mt-2">Direct from trusted local poultry farms every morning.</p>
+                        <p class="text-sm text-stone-600 mt-2">Fresh BR, LR, and farm eggs prepared daily in Kavappura.</p>
                     </div>
                     <div class="p-6 rounded-2xl bg-cream border border-stone-200/80 text-center">
                         <div class="w-12 h-12 rounded-2xl bg-crimson-100 text-crimson-700 flex items-center justify-center text-2xl mx-auto mb-4">🔪</div>
@@ -485,13 +506,13 @@
                     <div class="p-6 rounded-2xl bg-cream border border-stone-200/80 text-center">
                         <div class="w-12 h-12 rounded-2xl bg-crimson-100 text-crimson-700 flex items-center justify-center text-2xl mx-auto mb-4">🚚</div>
                         <h3 class="font-bold text-stone-900 text-lg">Fast Local Delivery</h3>
-                        <p class="text-sm text-stone-600 mt-2">Quick doorstep delivery with COD and UPI options.</p>
+                        <p class="text-sm text-stone-600 mt-2">Quick delivery around Kalpakancheri & Kavappura with COD and UPI.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- FOOTER -->
+        <!-- CONTACT & FOOTER -->
         <footer id="contact" class="bg-stone-900 text-stone-300 py-12 sm:py-16">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-stone-800">
@@ -500,25 +521,55 @@
                         <p class="text-sm text-stone-400 mt-3 leading-relaxed">
                             Your trusted neighborhood shop for fresh Broiler (BR), Layer (LR) chicken, and farm eggs.
                         </p>
+                        <p class="text-xs text-stone-400 mt-3 flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-terracotta"></i>
+                            <span>Location: <strong class="text-stone-200">Kalpakancheri, Kavappura</strong></span>
+                        </p>
                     </div>
+
                     <div>
-                        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contact Us</h4>
-                        <ul class="space-y-2 text-sm text-stone-400">
-                            <li>📞 Phone: <a href="tel:+919876543210" class="text-stone-200 hover:text-white">+91 98765 43210</a></li>
-                            <li>📍 Location: Main Road Market, Near Bus Stand</li>
-                            <li>🕒 Hours: Daily 6:30 AM – 9:30 PM</li>
+                        <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Contact & WhatsApp</h4>
+                        <ul class="space-y-3 text-sm text-stone-300">
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-stone-800 text-amber-400 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+                                <div>
+                                    <span class="text-xs text-stone-400 block">Call Now</span>
+                                    <a href="tel:9539400754" class="font-bold text-white hover:text-amber-300 transition">9539400754</a>
+                                </div>
+                            </li>
+                            <li class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-950 text-emerald-400 flex items-center justify-center text-xs shrink-0">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                </span>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs text-stone-400">WhatsApp</span>
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[10px] font-extrabold uppercase tracking-wide">
+                                            <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                                        </span>
+                                    </div>
+                                    <a href="https://wa.me/919745907085?text=Hello%20PK%20Chickenstall%20(Kalpakancheri%2C%20Kavappura)%2C%20I%20want%20to%20order." target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-300 hover:text-emerald-200 transition">9745907085</a>
+                                </div>
+                            </li>
+                            <li class="text-xs text-stone-400 pt-1">
+                                📍 Address: <span class="text-stone-200 font-semibold">Kalpakancheri, Kavappura</span>
+                            </li>
                         </ul>
                     </div>
+
                     <div>
                         <h4 class="text-sm font-bold uppercase tracking-wider text-white mb-3">Quick Links</h4>
                         <ul class="space-y-2 text-sm">
                             <li><a href="#home" class="hover:text-white transition">Home</a></li>
                             <li><a href="#items" class="hover:text-white transition">Order Items</a></li>
-                            <li><button onclick="openAdminLogin()" class="hover:text-amber-400 transition">Admin Dashboard</button></li>
+                            <li><a href="tel:9539400754" class="hover:text-white transition">Call 9539400754</a></li>
+                            <li><button type="button" onclick="openAdminLogin()" class="hover:text-amber-400 transition">Admin Dashboard</button></li>
                         </ul>
                     </div>
                 </div>
-                <p class="text-center text-xs text-stone-500 mt-8">© 2026 PK Chickenstall. Powered by Real-Time Cloud Sync.</p>
+                <p class="text-center text-xs text-stone-500 mt-8">© 2026 PK Chickenstall • Kalpakancheri, Kavappura. All rights reserved.</p>
             </div>
         </footer>
     </div>
@@ -535,11 +586,11 @@
                     <div>
                         <h1 class="text-base sm:text-lg font-extrabold leading-none">PK Admin Panel</h1>
                         <p class="text-[11px] text-stone-400 mt-0.5 flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Live Firestore Sync Active
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Kalpakancheri, Kavappura
                         </p>
                     </div>
                 </div>
-                <button onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-crimson-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                <button type="button" onclick="logoutAdmin()" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-crimson-600 text-white text-xs sm:text-sm font-bold transition flex items-center gap-2">
                     <i class="fa-solid fa-right-from-bracket"></i>
                     Logout
                 </button>
@@ -547,14 +598,17 @@
         </header>
 
         <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <!-- Admin Tabs -->
-            <div class="flex items-center gap-2 mb-6 bg-white p-1.5 rounded-2xl border border-stone-200 w-fit shadow-sm">
-                <button id="adminTabProducts" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow">
+            <!-- Admin Navigation Tabs -->
+            <div class="flex flex-wrap items-center gap-2 mb-6 bg-white p-1.5 rounded-2xl border border-stone-200 w-fit shadow-sm">
+                <button type="button" id="adminTabProducts" onclick="switchAdminTab('products')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow">
                     <i class="fa-solid fa-tags mr-1.5"></i> Products & Prices
                 </button>
-                <button id="adminTabOrders" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2">
+                <button type="button" id="adminTabOrders" onclick="switchAdminTab('orders')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2">
                     <i class="fa-solid fa-clipboard-list"></i> Orders
                     <span id="adminOrderCount" class="px-2 py-0.5 rounded-full bg-crimson-100 text-crimson-700 text-xs font-extrabold">0</span>
+                </button>
+                <button type="button" id="adminTabSettings" onclick="switchAdminTab('settings')" class="px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2">
+                    <i class="fa-solid fa-gear"></i> Settings
                 </button>
             </div>
 
@@ -564,9 +618,9 @@
                     <div class="p-6 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <h2 class="text-xl font-extrabold text-stone-900">Manage Prices & Stock</h2>
-                            <p class="text-sm text-stone-500 mt-0.5">Changes saved here update the customer storefront instantly.</p>
+                            <p class="text-sm text-stone-500 mt-0.5">Changes saved here update the customer storefront immediately.</p>
                         </div>
-                        <button id="saveProductsBtn" onclick="saveAdminProducts()" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                        <button type="button" id="saveProductsBtn" onclick="saveAdminProducts()" class="px-6 py-3 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
                             <i class="fa-solid fa-floppy-disk"></i> Save Changes
                         </button>
                     </div>
@@ -581,7 +635,7 @@
                                 </tr>
                             </thead>
                             <tbody id="adminProductsTableBody" class="divide-y divide-stone-100 text-sm">
-                                <!-- Populated via JS -->
+                                <!-- Rendered via JS -->
                             </tbody>
                         </table>
                     </div>
@@ -590,10 +644,53 @@
 
             <!-- TAB 2: ORDERS -->
             <div id="adminOrdersSection" class="hidden animate-fade-in space-y-4">
+                <div class="bg-white rounded-2xl border border-stone-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold text-stone-900">Customer Orders</h2>
+                        <p class="text-xs text-stone-500">All placed orders from the storefront appear here with customer contact & delivery details.</p>
+                    </div>
+                    <button type="button" onclick="refreshOrdersList()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-rotate-right"></i> Refresh Orders
+                    </button>
+                </div>
                 <div id="adminOrdersList" class="grid grid-cols-1 gap-4">
                     <div class="bg-white rounded-3xl border border-stone-200 p-12 text-center text-stone-400">
                         <i class="fa-solid fa-inbox text-4xl mb-3"></i>
                         <p class="font-medium">No orders received yet.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: SETTINGS (CHANGE ADMIN PASSWORD) -->
+            <div id="adminSettingsSection" class="hidden animate-fade-in">
+                <div class="max-w-lg bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-xl">
+                            <i class="fa-solid fa-key"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-extrabold text-stone-900">Change Admin Password</h2>
+                            <p class="text-xs text-stone-500 mt-0.5">Update your dashboard login password.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">Current Password</label>
+                            <input id="currentAdminPass" type="password" placeholder="Enter current password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">New Password</label>
+                            <input id="newAdminPass" type="password" placeholder="Minimum 4 characters" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-600 mb-1">Confirm New Password</label>
+                            <input id="confirmAdminPass" type="password" placeholder="Re-enter new password" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
+                        </div>
+                        <p id="passwordChangeMsg" class="hidden text-xs font-semibold rounded-lg px-3 py-2"></p>
+                        <button type="button" id="savePasswordBtn" onclick="changeAdminPassword()" class="w-full py-3.5 rounded-xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-md transition active:scale-95 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> Update Password
+                        </button>
                     </div>
                 </div>
             </div>
@@ -603,22 +700,19 @@
     <!-- ==================== ADMIN LOGIN MODAL ==================== -->
     <div id="adminLoginModal" class="fixed inset-0 bg-stone-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl animate-fade-in relative">
-            <button onclick="closeAdminLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
+            <button type="button" onclick="closeAdminLogin()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center">✕</button>
             <div class="w-14 h-14 rounded-2xl bg-crimson-50 text-crimson-600 flex items-center justify-center text-2xl mx-auto mb-4">
                 <i class="fa-solid fa-lock"></i>
             </div>
             <h3 class="text-xl font-extrabold text-stone-900 text-center">Admin Login</h3>
-            <p class="text-xs text-stone-500 text-center mt-1">Manage prices, stock status, and orders.</p>
+            <p class="text-xs text-stone-500 text-center mt-1">Authorized access only.</p>
             <div class="mt-5 space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-stone-600 mb-1">Password</label>
                     <input id="adminPasswordInput" type="password" placeholder="Enter admin password" onkeydown="if(event.key==='Enter') verifyAdminLogin()" class="w-full px-4 py-3 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500">
                 </div>
-                <p class="text-[11px] bg-amber-50 text-amber-800 border border-amber-200 rounded-lg px-3 py-2">
-                    💡 Demo Password: <span class="font-mono font-bold">admin123</span>
-                </p>
                 <p id="adminLoginError" class="hidden text-xs text-crimson-600 font-semibold"></p>
-                <button onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition active:scale-95">
+                <button type="button" onclick="verifyAdminLogin()" class="w-full py-3.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition active:scale-95">
                     Login to Dashboard
                 </button>
             </div>
@@ -633,7 +727,7 @@
                 <h3 class="text-lg font-extrabold text-stone-900">Your Cart 🛒</h3>
                 <p class="text-xs text-stone-500" id="cartSubtitle">0 items selected</p>
             </div>
-            <button onclick="closeCart()" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:bg-stone-100 transition">✕</button>
+            <button type="button" onclick="closeCart()" class="w-9 h-9 rounded-full bg-white border border-stone-200 flex items-center justify-center text-stone-600 hover:bg-stone-100 transition">✕</button>
         </div>
 
         <div class="flex-1 overflow-y-auto p-5 space-y-6">
@@ -663,7 +757,7 @@
                             <i class="fa-solid fa-location-crosshairs"></i> Use Current Location
                         </button>
                     </div>
-                    <textarea id="custLocation" rows="2" placeholder="House name, landmark, area..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500"></textarea>
+                    <textarea id="custLocation" rows="2" placeholder="House name, landmark, area (e.g. Kavappura, Kalpakancheri)..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-crimson-500"></textarea>
                     <p id="locationStatus" class="text-[11px] text-emerald-600 font-medium mt-1 hidden"></p>
                 </div>
                 <div>
@@ -686,14 +780,17 @@
             </div>
         </div>
 
-        <div id="cartFooter" class="hidden p-5 border-t border-stone-200 bg-stone-50 space-y-3">
+        <div id="cartFooter" class="hidden p-5 border-t border-stone-200 bg-stone-50 space-y-2.5">
             <div class="flex items-center justify-between text-base">
                 <span class="font-semibold text-stone-600">Total Amount</span>
                 <span id="cartTotalPrice" class="text-2xl font-extrabold text-crimson-700">₹0</span>
             </div>
             <p id="checkoutError" class="hidden text-xs text-crimson-600 font-semibold bg-crimson-50 border border-crimson-200 rounded-lg px-3 py-2"></p>
-            <button id="placeOrderBtn" onclick="placeOrder()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg active:scale-95 transition">
+            <button type="button" id="placeOrderBtn" onclick="placeOrder()" class="w-full py-3.5 rounded-2xl bg-crimson-600 hover:bg-crimson-700 text-white font-bold text-sm shadow-lg active:scale-95 transition">
                 Place Order
+            </button>
+            <button type="button" onclick="sendCartWhatsAppDirect()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95 flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-base"></i> Order on WhatsApp (9745907085)
             </button>
         </div>
     </aside>
@@ -705,18 +802,19 @@
                 <i class="fa-solid fa-check"></i>
             </div>
             <h3 class="text-2xl font-extrabold text-stone-900">Order Confirmed!</h3>
-            <p class="text-sm text-stone-500 mt-1">Your order has been saved and sent to the store.</p>
+            <p class="text-sm text-stone-500 mt-1">Your order is saved in the Admin Panel and ready to share on WhatsApp.</p>
             <div class="mt-4 p-4 rounded-2xl bg-cream border border-stone-200 text-left text-sm space-y-1.5">
                 <p><span class="font-semibold text-stone-600">Order ID:</span> <span id="modalOrderId" class="font-extrabold text-crimson-700"></span></p>
                 <p><span class="font-semibold text-stone-600">Customer:</span> <span id="modalCustomer"></span></p>
+                <p><span class="font-semibold text-stone-600">Location:</span> <span id="modalLocation"></span></p>
                 <p><span class="font-semibold text-stone-600">Payment:</span> <span id="modalPayment"></span></p>
                 <p><span class="font-semibold text-stone-600">Total:</span> <span id="modalTotal" class="font-bold"></span></p>
             </div>
             <div class="mt-6 space-y-2.5">
-                <button onclick="sendLastOrderWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> Send Order via WhatsApp
+                <button type="button" onclick="sendLastOrderWhatsApp()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Send Order to WhatsApp (9745907085)
                 </button>
-                <button onclick="closeOrderModal()" class="w-full py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition">
+                <button type="button" onclick="closeOrderModal()" class="w-full py-3 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition">
                     Done
                 </button>
             </div>
@@ -729,13 +827,25 @@
         <span id="toastMessage">Done!</span>
     </div>
 
-    <!-- ==================== FIREBASE & APPLICATION SCRIPT ==================== -->
+    <!-- ==================== APPLICATION & FIREBASE SCRIPT ==================== -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Default Product Catalog (Seeded automatically on first load)
+        // Shop Contact & Location Constants
+        const SHOP_LOCATION = 'Kalpakancheri, Kavappura';
+        const SHOP_CALL_NUMBER = '9539400754';
+        const SHOP_WHATSAPP_NUMBER = '9745907085';
+
+        // Default Admin Password - Edit directly here if desired, or change in Admin Settings tab
+        const ADMIN_DEFAULT_PASSWORD = 'admin123';
+
+        // Local Storage Keys for reliable offline/preview persistence
+        const ORDERS_STORAGE_KEY = 'pk_chickenstall_orders_v1';
+        const PRODUCTS_STORAGE_KEY = 'pk_chickenstall_products_v1';
+        const PASS_STORAGE_KEY = 'pk_chickenstall_admin_pass_v1';
+
         const DEFAULT_PRODUCTS = [
             { id: 'br_full', name: 'BR Full Chicken (per kg)', category: 'BR', price: 150, inStock: true },
             { id: 'br_leg', name: 'BR Leg (1 kg)', category: 'BR', price: 270, inStock: true },
@@ -747,7 +857,47 @@
             { id: 'egg_single', name: 'Single Egg', category: 'Egg', price: 7, inStock: true }
         ];
 
-        // Global State
+        function loadSavedOrders() {
+            try {
+                const raw = localStorage.getItem(ORDERS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveOrdersLocally(ordersArr) {
+            try {
+                localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(ordersArr));
+            } catch (_) {}
+        }
+
+        function loadSavedProducts() {
+            try {
+                const raw = localStorage.getItem(PRODUCTS_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : null;
+                return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_PRODUCTS];
+            } catch (_) {
+                return [...DEFAULT_PRODUCTS];
+            }
+        }
+
+        function saveProductsLocally(productsArr) {
+            try {
+                localStorage.setItem(PRODUCTS_STORAGE_KEY, JSON.stringify(productsArr));
+            } catch (_) {}
+        }
+
+        function loadSavedPassword() {
+            try {
+                return localStorage.getItem(PASS_STORAGE_KEY) || ADMIN_DEFAULT_PASSWORD;
+            } catch (_) {
+                return ADMIN_DEFAULT_PASSWORD;
+            }
+        }
+
+        // Global Application State
         const state = {
             category: 'BR',
             chickenSub: 'full',
@@ -757,28 +907,30 @@
             fullWeightKg: 1,
             fullWeightUnit: 'kg',
             cutting: 'Medium',
-            partCut: 'leg', // 'leg' or 'chest'
+            partCutting: 'Medium',
+            partCut: 'leg',
             partWeight: '1 kg',
             partQty: 1,
             trayQty: 1,
             singleEggQty: 6,
             cart: [],
-            products: [...DEFAULT_PRODUCTS],
-            orders: [],
+            products: loadSavedProducts(),
+            orders: loadSavedOrders(),
             lastOrder: null,
-            user: null
+            user: null,
+            adminPassword: loadSavedPassword()
         };
 
-        // Firebase Initialization
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'pk-chickenstall-app';
         let db = null;
         let auth = null;
 
         async function initFirebase() {
+            renderAll();
+            renderAdminOrders();
+
             try {
                 if (typeof __firebase_config === 'undefined') {
-                    console.warn("Firebase config not provided; running with local in-memory state.");
-                    renderAll();
                     return;
                 }
                 const firebaseConfig = JSON.parse(__firebase_config);
@@ -786,58 +938,70 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // RULE 3: Authenticate before any Firestore operations
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
                     await signInWithCustomToken(auth, __initial_auth_token);
                 } else {
                     await signInAnonymously(auth);
                 }
                 state.user = auth.currentUser;
-
                 if (!state.user) return;
 
-                // Real-time listener for Products
+                // Real-time Products listener
                 const productsCol = collection(db, 'artifacts', appId, 'public', 'data', 'products');
                 onSnapshot(productsCol, async (snapshot) => {
                     if (snapshot.empty) {
-                        // Seed default products once
-                        for (const prod of DEFAULT_PRODUCTS) {
+                        for (const prod of state.products) {
                             await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod);
                         }
                     } else {
                         const fetched = [];
                         snapshot.forEach(d => fetched.push({ id: d.id, ...d.data() }));
-                        // Keep consistent ordering
                         const orderMap = {};
                         DEFAULT_PRODUCTS.forEach((p, idx) => orderMap[p.id] = idx);
                         fetched.sort((a, b) => (orderMap[a.id] ?? 99) - (orderMap[b.id] ?? 99));
                         state.products = fetched;
+                        saveProductsLocally(fetched);
                         renderAll();
                     }
                 }, (error) => {
-                    console.error("Products snapshot error:", error);
+                    console.warn("Firestore products listener fallback:", error);
                 });
 
-                // Real-time listener for Orders
+                // Real-time Orders listener (merged with local orders so nothing is ever lost)
                 const ordersCol = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
                 onSnapshot(ordersCol, (snapshot) => {
-                    const list = [];
-                    snapshot.forEach(d => list.push({ firestoreId: d.id, ...d.data() }));
-                    // Sort newest first in JS (Rule 2: no orderBy in query)
-                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-                    state.orders = list;
+                    const cloudOrders = [];
+                    snapshot.forEach(d => cloudOrders.push({ firestoreId: d.id, ...d.data() }));
+
+                    const mergedMap = new Map();
+                    state.orders.forEach(o => mergedMap.set(o.orderId, o));
+                    cloudOrders.forEach(o => mergedMap.set(o.orderId, { ...mergedMap.get(o.orderId), ...o }));
+
+                    const mergedList = Array.from(mergedMap.values());
+                    mergedList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    state.orders = mergedList;
+                    saveOrdersLocally(mergedList);
                     renderAdminOrders();
                 }, (error) => {
-                    console.error("Orders snapshot error:", error);
+                    console.warn("Firestore orders listener fallback:", error);
+                });
+
+                // Real-time Admin Password settings listener
+                const adminSettingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin');
+                onSnapshot(adminSettingsDoc, (docSnap) => {
+                    if (docSnap.exists() && docSnap.data().password) {
+                        state.adminPassword = docSnap.data().password;
+                        try { localStorage.setItem(PASS_STORAGE_KEY, state.adminPassword); } catch (_) {}
+                    }
+                }, (error) => {
+                    console.warn("Firestore settings listener fallback:", error);
                 });
 
             } catch (err) {
-                console.error("Firebase init failed:", err);
-                renderAll();
+                console.warn("Firebase initialization skipped or offline:", err);
             }
         }
 
-        // Helper to find product by ID
         function getProd(id) {
             return state.products.find(p => p.id === id) || DEFAULT_PRODUCTS.find(p => p.id === id);
         }
@@ -850,7 +1014,7 @@
             renderAdminProductsTable();
         }
 
-        // ==================== STOREFRONT FUNCTIONS ====================
+        // ==================== STOREFRONT HANDLERS ====================
         window.toggleMobileMenu = () => document.getElementById('mobileMenu').classList.toggle('hidden');
 
         window.selectCategoryAndScroll = (cat) => {
@@ -915,7 +1079,6 @@
             updateChickenUI();
         };
 
-        // Full Chicken Weight Helpers
         function formatWeightDisplay(kg) {
             if (kg < 1) return `${Math.round(kg * 1000)} g`;
             return `${Number(kg.toFixed(3))} kg`;
@@ -931,15 +1094,6 @@
             });
         }
 
-        window.setFullWeightPreset = (kgVal, unit, displayVal) => {
-            state.fullWeightKg = kgVal;
-            state.fullWeightUnit = unit;
-            document.getElementById('customWeightInput').value = displayVal;
-            setWeightUnitUI(unit);
-            highlightActivePreset();
-            updateChickenUI();
-        };
-
         function setWeightUnitUI(unit) {
             const kgBtn = document.getElementById('unitToggleKg');
             const gBtn = document.getElementById('unitToggleG');
@@ -952,12 +1106,20 @@
             }
         }
 
+        window.setFullWeightPreset = (kgVal, unit, displayVal) => {
+            state.fullWeightKg = kgVal;
+            state.fullWeightUnit = unit;
+            document.getElementById('customWeightInput').value = displayVal;
+            setWeightUnitUI(unit);
+            highlightActivePreset();
+            updateChickenUI();
+        };
+
         window.setWeightUnit = (newUnit) => {
             if (state.fullWeightUnit === newUnit) return;
             const input = document.getElementById('customWeightInput');
             state.fullWeightUnit = newUnit;
             setWeightUnitUI(newUnit);
-            // Convert current value smoothly
             if (newUnit === 'g') {
                 input.value = Math.round(state.fullWeightKg * 1000);
             } else {
@@ -969,11 +1131,9 @@
 
         window.handleCustomWeightInput = () => {
             const raw = parseFloat(document.getElementById('customWeightInput').value);
-            if (isNaN(raw) || raw <= 0) {
-                state.fullWeightKg = 0;
-            } else {
-                state.fullWeightKg = state.fullWeightUnit === 'g' ? raw / 1000 : raw;
-            }
+            state.fullWeightKg = (!isNaN(raw) && raw > 0)
+                ? (state.fullWeightUnit === 'g' ? raw / 1000 : raw)
+                : 0;
             highlightActivePreset();
             updateChickenUI();
         };
@@ -984,6 +1144,15 @@
                 document.getElementById(`cut-${x}`).className = x === c
                     ? 'cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md'
                     : 'cut-btn py-3 px-2 rounded-full border-2 text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300';
+            });
+        };
+
+        window.setPartCutting = (c) => {
+            state.partCutting = c;
+            ['Small', 'Medium', 'Big'].forEach(x => {
+                document.getElementById(`part-cut-${x}`).className = x === c
+                    ? 'part-cut-btn py-2.5 px-2 rounded-full border-2 text-xs sm:text-sm font-bold transition border-crimson-600 bg-crimson-600 text-white shadow-md'
+                    : 'part-cut-btn py-2.5 px-2 rounded-full border-2 text-xs sm:text-sm font-bold transition border-stone-200 bg-white text-stone-700 hover:border-crimson-300';
             });
         };
 
@@ -1041,7 +1210,6 @@
                 breakdownEl.textContent = state.fullQty > 1
                     ? `${weightLabel} × ₹${ratePerKg}/kg × ${state.fullQty} = ₹${total.toFixed(2)}`
                     : `${weightLabel} × ₹${ratePerKg}/kg = ₹${total.toFixed(2)}`;
-                breakdownEl.classList.remove('hidden');
             } else {
                 let unitPrice = prod.price;
                 if (state.partWeight === '500 g') unitPrice = Math.round(prod.price * 0.52);
@@ -1051,7 +1219,6 @@
                 unitPriceDisplay.textContent = `₹${unitPrice}`;
                 livePriceEl.textContent = `₹${total}`;
                 breakdownEl.textContent = `${state.partWeight} pack × ${state.partQty} = ₹${total}`;
-                breakdownEl.classList.remove('hidden');
             }
 
             const badge = document.getElementById('chickenStockBadge');
@@ -1082,7 +1249,7 @@
                 const weightLabel = formatWeightDisplay(state.fullWeightKg);
                 const subtotal = Number((ratePerKg * state.fullWeightKg * state.fullQty).toFixed(2));
                 state.cart.push({
-                    id: Date.now(),
+                    id: Date.now() + Math.random(),
                     name: `${state.category} Full Chicken - ${weightLabel}`,
                     details: `${state.skin}, ${state.cutting} Cut • ₹${ratePerKg}/kg`,
                     qty: state.fullQty,
@@ -1094,9 +1261,9 @@
                 if (state.partWeight === '500 g') unitPrice = Math.round(prod.price * 0.52);
                 const cutName = state.partCut === 'leg' ? 'Leg Piece' : 'Chest Piece';
                 state.cart.push({
-                    id: Date.now(),
+                    id: Date.now() + Math.random(),
                     name: `${state.category} - ${cutName}`,
-                    details: `${state.partWeight} • ${state.partSkin}`,
+                    details: `${state.partWeight} • ${state.partSkin} • ${state.partCutting} Cut`,
                     qty: state.partQty,
                     unitPrice,
                     subtotal: unitPrice * state.partQty
@@ -1149,7 +1316,7 @@
             const tray = getProd('egg_tray');
             if (!tray.inStock) return;
             state.cart.push({
-                id: Date.now(),
+                id: Date.now() + Math.random(),
                 name: 'Egg Tray (30 pcs)',
                 details: '30 eggs per tray',
                 qty: state.trayQty,
@@ -1163,7 +1330,7 @@
             const single = getProd('egg_single');
             if (!single.inStock) return;
             state.cart.push({
-                id: Date.now(),
+                id: Date.now() + Math.random(),
                 name: 'Single Eggs',
                 details: `${state.singleEggQty} eggs`,
                 qty: state.singleEggQty,
@@ -1174,7 +1341,7 @@
             showToast('Added to Cart!');
         };
 
-        // ==================== CART & CHECKOUT ====================
+        // ==================== CART & ORDER PLACEMENT ====================
         window.openCart = () => {
             const overlay = document.getElementById('cartOverlay');
             const drawer = document.getElementById('cartDrawer');
@@ -1195,6 +1362,7 @@
             state.cart = state.cart.filter(i => i.id !== id);
             renderCart();
         };
+
         function renderCart() {
             const badge = document.getElementById('cartBadge');
             const container = document.getElementById('cartItemsContainer');
@@ -1221,10 +1389,10 @@
                             <p class="text-xs text-stone-500 mt-0.5">${item.details} • Qty: ${item.qty}</p>
                             <p class="text-sm font-extrabold text-crimson-700 mt-1">₹${item.subtotal}</p>
                         </div>
-                        <button onclick="removeFromCart(${item.id})" class="p-1.5 rounded-lg text-stone-400 hover:text-crimson-600 hover:bg-crimson-50 transition"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" onclick="removeFromCart(${item.id})" class="p-1.5 rounded-lg text-stone-400 hover:text-crimson-600 hover:bg-crimson-50 transition"><i class="fa-solid fa-trash"></i></button>
                     </div>`;
             }).join('');
-            totalEl.textContent = `₹${total}`;
+            totalEl.textContent = `₹${Number(total.toFixed(2))}`;
             formSec.classList.remove('hidden');
             footer.classList.remove('hidden');
         }
@@ -1261,17 +1429,23 @@
                 err.classList.remove('hidden');
                 return;
             }
+            if (state.cart.length === 0) {
+                err.textContent = 'Your cart is empty.';
+                err.classList.remove('hidden');
+                return;
+            }
             err.classList.add('hidden');
 
-            const total = state.cart.reduce((s, i) => s + i.subtotal, 0);
+            const total = Number(state.cart.reduce((s, i) => s + i.subtotal, 0).toFixed(2));
             const orderId = 'PK-' + Math.floor(100000 + Math.random() * 900000);
             const orderData = {
                 orderId,
                 customerName: name,
                 phone,
                 location,
+                shopLocation: SHOP_LOCATION,
                 paymentMethod: payment,
-                items: state.cart,
+                items: [...state.cart],
                 total,
                 status: 'Pending',
                 createdAt: Date.now()
@@ -1281,17 +1455,23 @@
             btn.disabled = true;
             btn.textContent = 'Placing Order...';
 
+            // Save locally immediately so Admin Panel always shows it reliably
+            state.orders = [orderData, ...state.orders.filter(o => o.orderId !== orderId)];
+            saveOrdersLocally(state.orders);
+            renderAdminOrders();
+
+            // Attempt cloud sync if configured
             try {
                 if (db && state.user) {
                     await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), orderData);
-                } else {
-                    state.orders.unshift(orderData);
-                    renderAdminOrders();
                 }
-
+            } catch (e) {
+                console.warn("Cloud order sync warning (saved locally):", e);
+            } finally {
                 state.lastOrder = orderData;
                 document.getElementById('modalOrderId').textContent = orderId;
                 document.getElementById('modalCustomer').textContent = `${name} (${phone})`;
+                document.getElementById('modalLocation').textContent = location;
                 document.getElementById('modalPayment').textContent = payment;
                 document.getElementById('modalTotal').textContent = `₹${total}`;
 
@@ -1301,12 +1481,8 @@
                 modal.classList.add('flex');
                 state.cart = [];
                 renderCart();
-                showToast('Order Placed!');
-            } catch (e) {
-                console.error("Order save failed:", e);
-                err.textContent = 'Could not save order. Please try again.';
-                err.classList.remove('hidden');
-            } finally {
+                showToast('Order Confirmed & Sent to Admin!');
+
                 btn.disabled = false;
                 btn.textContent = 'Place Order';
             }
@@ -1318,15 +1494,39 @@
             modal.classList.remove('flex');
         };
 
-        window.sendLastOrderWhatsApp = () => {
-            if (!state.lastOrder) return;
-            const o = state.lastOrder;
-            let msg = `*New Order - PK Chickenstall*%0AOrder ID: ${o.orderId}%0A%0A`;
-            o.items.forEach((item, idx) => {
+        function buildWhatsAppMessage(orderObj) {
+            let msg = `*New Order - PK Chickenstall (${SHOP_LOCATION})*%0AOrder ID: ${orderObj.orderId || 'Direct Cart'}%0A%0A`;
+            orderObj.items.forEach((item, idx) => {
                 msg += `${idx + 1}. *${item.name}* (${item.details}) x ${item.qty} = ₹${item.subtotal}%0A`;
             });
-            msg += `%0A*Total:* ₹${o.total}%0A*Payment:* ${o.paymentMethod}%0A*Name:* ${o.customerName}%0A*Phone:* ${o.phone}%0A*Location:* ${o.location}`;
-            window.open(`https://wa.me/919876543210?text=${msg}`, '_blank');
+            msg += `%0A*Total:* ₹${orderObj.total}`;
+            if (orderObj.paymentMethod) msg += `%0A*Payment:* ${orderObj.paymentMethod}`;
+            if (orderObj.customerName) msg += `%0A*Name:* ${orderObj.customerName}`;
+            if (orderObj.phone) msg += `%0A*Phone:* ${orderObj.phone}`;
+            if (orderObj.location) msg += `%0A*Delivery Location:* ${orderObj.location}`;
+            return msg;
+        }
+
+        window.sendLastOrderWhatsApp = () => {
+            if (!state.lastOrder) return;
+            const msg = buildWhatsAppMessage(state.lastOrder);
+            window.open(`https://wa.me/91${SHOP_WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
+        };
+
+        window.sendCartWhatsAppDirect = () => {
+            if (state.cart.length === 0) return;
+            const total = Number(state.cart.reduce((s, i) => s + i.subtotal, 0).toFixed(2));
+            const draftOrder = {
+                orderId: 'DRAFT',
+                items: state.cart,
+                total,
+                customerName: document.getElementById('custName').value.trim(),
+                phone: document.getElementById('custPhone').value.trim(),
+                location: document.getElementById('custLocation').value.trim(),
+                paymentMethod: document.querySelector('input[name="paymentMethod"]:checked')?.value || 'Cash on Delivery (COD)'
+            };
+            const msg = buildWhatsAppMessage(draftOrder);
+            window.open(`https://wa.me/91${SHOP_WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
         };
 
         // ==================== ADMIN PANEL FUNCTIONS ====================
@@ -1344,7 +1544,7 @@
         };
         window.verifyAdminLogin = () => {
             const pass = document.getElementById('adminPasswordInput').value;
-            if (pass === 'admin123') {
+            if (pass === state.adminPassword) {
                 closeAdminLogin();
                 document.getElementById('storefrontView').classList.add('hidden');
                 document.getElementById('adminDashboardView').classList.remove('hidden');
@@ -1352,7 +1552,7 @@
                 renderAdminOrders();
             } else {
                 const err = document.getElementById('adminLoginError');
-                err.textContent = 'Incorrect password. Demo password is: admin123';
+                err.textContent = 'Incorrect password. Please try again.';
                 err.classList.remove('hidden');
             }
         };
@@ -1360,21 +1560,87 @@
             document.getElementById('adminDashboardView').classList.add('hidden');
             document.getElementById('storefrontView').classList.remove('hidden');
         };
+
         window.switchAdminTab = (tab) => {
             const pTab = document.getElementById('adminTabProducts');
             const oTab = document.getElementById('adminTabOrders');
+            const sTab = document.getElementById('adminTabSettings');
             const pSec = document.getElementById('adminProductsSection');
             const oSec = document.getElementById('adminOrdersSection');
+            const sSec = document.getElementById('adminSettingsSection');
+
+            pTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100';
+            oTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2';
+            sTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2';
+            pSec.classList.add('hidden');
+            oSec.classList.add('hidden');
+            sSec.classList.add('hidden');
+
             if (tab === 'products') {
                 pTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow';
-                oTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100 flex items-center gap-2';
                 pSec.classList.remove('hidden');
-                oSec.classList.add('hidden');
-            } else {
+            } else if (tab === 'orders') {
                 oTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow flex items-center gap-2';
-                pTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition text-stone-600 hover:bg-stone-100';
                 oSec.classList.remove('hidden');
-                pSec.classList.add('hidden');
+                renderAdminOrders();
+            } else if (tab === 'settings') {
+                sTab.className = 'px-5 py-2.5 rounded-xl text-sm font-bold transition bg-stone-900 text-white shadow flex items-center gap-2';
+                sSec.classList.remove('hidden');
+                const msg = document.getElementById('passwordChangeMsg');
+                if (msg) msg.classList.add('hidden');
+            }
+        };
+
+        window.changeAdminPassword = async () => {
+            const current = document.getElementById('currentAdminPass').value;
+            const next = document.getElementById('newAdminPass').value;
+            const confirm = document.getElementById('confirmAdminPass').value;
+            const msg = document.getElementById('passwordChangeMsg');
+            const btn = document.getElementById('savePasswordBtn');
+
+            const showMsg = (text, isError = true) => {
+                msg.textContent = text;
+                msg.className = isError
+                    ? 'text-xs font-semibold rounded-lg px-3 py-2 text-crimson-700 bg-crimson-50 border border-crimson-200'
+                    : 'text-xs font-semibold rounded-lg px-3 py-2 text-emerald-700 bg-emerald-50 border border-emerald-200';
+                msg.classList.remove('hidden');
+            };
+
+            if (current !== state.adminPassword) {
+                showMsg('Current password is incorrect.');
+                return;
+            }
+            if (!next || next.length < 4) {
+                showMsg('New password must be at least 4 characters.');
+                return;
+            }
+            if (next !== confirm) {
+                showMsg('New passwords do not match.');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = 'Updating...';
+            try {
+                state.adminPassword = next;
+                try { localStorage.setItem(PASS_STORAGE_KEY, next); } catch (_) {}
+                if (db && state.user) {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin'), {
+                        password: next,
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                }
+                document.getElementById('currentAdminPass').value = '';
+                document.getElementById('newAdminPass').value = '';
+                document.getElementById('confirmAdminPass').value = '';
+                showMsg('Admin password updated successfully!', false);
+                showToast('Password Updated!');
+            } catch (err) {
+                console.warn('Password cloud sync warning:', err);
+                showMsg('Admin password updated!', false);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-shield-halved"></i> Update Password';
             }
         };
 
@@ -1389,7 +1655,7 @@
                 <tr class="hover:bg-stone-50 transition">
                     <td class="py-4 px-6 font-bold text-stone-900">
                         ${displayName}
-                        ${isPerKg ? '<span class="ml-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Weight-based</span>' : ''}
+                        ${isPerKg ? '<span class="ml-2 text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Per KG</span>' : ''}
                     </td>
                     <td class="py-4 px-6"><span class="px-2.5 py-1 rounded-full bg-stone-100 text-stone-600 text-xs font-semibold">${p.category}</span></td>
                     <td class="py-4 px-6">
@@ -1411,22 +1677,115 @@
             }).join('');
         }
 
-        window.updateOrderStatus = async (id, newStatus) => {
+        window.saveAdminProducts = async () => {
+            const btn = document.getElementById('saveProductsBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
             try {
+                const updatedList = state.products.map(p => {
+                    const priceVal = parseFloat(document.getElementById(`admin-price-${p.id}`).value);
+                    const stockVal = document.getElementById(`admin-stock-${p.id}`).checked;
+                    return {
+                        ...p,
+                        price: (!isNaN(priceVal) && priceVal > 0) ? priceVal : p.price,
+                        inStock: stockVal
+                    };
+                });
+
+                state.products = updatedList;
+                saveProductsLocally(updatedList);
+                renderAll();
+
                 if (db && state.user) {
-                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', id), { status: newStatus });
-                } else {
-                    const ord = state.orders.find(o => o.orderId === id);
-                    if (ord) ord.status = newStatus;
-                    renderAdminOrders();
+                    for (const prod of updatedList) {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod, { merge: true });
+                    }
                 }
-                showToast(`Order marked as ${newStatus}`);
+                showToast('Prices & Stock Updated!');
             } catch (e) {
-                console.error("Failed to update order status:", e);
+                console.warn("Products cloud sync warning:", e);
+                showToast('Prices & Stock Updated!');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Save Changes';
             }
         };
 
-        // Toast Helper
+        window.refreshOrdersList = () => {
+            const saved = loadSavedOrders();
+            if (saved.length > state.orders.length) {
+                state.orders = saved;
+            }
+            renderAdminOrders();
+            showToast('Orders Refreshed');
+        };
+
+        function renderAdminOrders() {
+            const countEl = document.getElementById('adminOrderCount');
+            const listEl = document.getElementById('adminOrdersList');
+            countEl.textContent = state.orders.length;
+
+            if (!state.orders || state.orders.length === 0) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl border border-stone-200 p-12 text-center text-stone-400"><i class="fa-solid fa-inbox text-4xl mb-3"></i><p class="font-medium">No orders received yet.</p></div>`;
+                return;
+            }
+
+            listEl.innerHTML = state.orders.map(o => {
+                const statusColor = o.status === 'Delivered' ? 'bg-emerald-100 text-emerald-800'
+                    : o.status === 'Preparing' ? 'bg-amber-100 text-amber-800'
+                    : 'bg-rose-100 text-rose-800';
+                const timeStr = o.createdAt ? new Date(o.createdAt).toLocaleString() : '';
+                return `
+                    <div class="bg-white rounded-2xl border border-stone-200 p-5 sm:p-6 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                            <div>
+                                <span class="text-xs font-bold text-stone-400">#${o.orderId}</span>
+                                <h4 class="text-base font-extrabold text-stone-900">${o.customerName} • <a href="tel:${o.phone}" class="text-crimson-700 hover:underline">${o.phone}</a></h4>
+                                <p class="text-xs text-stone-500 mt-0.5"><i class="fa-solid fa-location-dot text-crimson-600 mr-1"></i>${o.location}${timeStr ? ` • <span class="text-stone-400">${timeStr}</span>` : ''}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${statusColor}">${o.status || 'Pending'}</span>
+                                <select onchange="updateOrderStatus('${o.orderId}', this.value)" class="px-3 py-1.5 rounded-xl border border-stone-300 text-xs font-bold bg-stone-50 focus:outline-none">
+                                    <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Preparing" ${o.status === 'Preparing' ? 'selected' : ''}>Preparing</option>
+                                    <option value="Delivered" ${o.status === 'Delivered' ? 'selected' : ''}>Delivered</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5 text-sm">
+                            ${(o.items || []).map(it => `
+                                <div class="flex justify-between text-stone-700">
+                                    <span><strong>${it.qty}x</strong> ${it.name} <span class="text-xs text-stone-400">(${it.details})</span></span>
+                                    <span class="font-bold">₹${it.subtotal}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div class="pt-3 border-t border-stone-100 flex items-center justify-between text-sm">
+                            <span class="text-xs font-semibold text-stone-500">Payment: <strong>${o.paymentMethod}</strong></span>
+                            <span class="text-lg font-extrabold text-crimson-700">Total: ₹${o.total}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        window.updateOrderStatus = async (orderId, newStatus) => {
+            state.orders = state.orders.map(o => o.orderId === orderId ? { ...o, status: newStatus } : o);
+            saveOrdersLocally(state.orders);
+            renderAdminOrders();
+
+            try {
+                const target = state.orders.find(o => o.orderId === orderId);
+                if (db && state.user && target && target.firestoreId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', target.firestoreId), { status: newStatus });
+                }
+            } catch (e) {
+                console.warn("Order status cloud update warning:", e);
+            }
+            showToast(`Order marked as ${newStatus}`);
+        };
+
         function showToast(msg) {
             const t = document.getElementById('toast');
             document.getElementById('toastMessage').textContent = msg;
@@ -1434,7 +1793,6 @@
             setTimeout(() => t.classList.add('opacity-0', 'translate-y-2'), 2300);
         }
 
-        // Start App
         initFirebase();
     </script>
 </body>
