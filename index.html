@@ -881,7 +881,6 @@
     <!-- ==================== APPLICATION & FIREBASE SCRIPT ==================== -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, doc, setDoc, addDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         // =========================================================================
@@ -1038,7 +1037,6 @@
             products: loadSavedProducts(),
             orders: loadSavedOrders(),
             lastOrder: null,
-            user: null,
             adminPassword: loadSavedPassword(),
             cloudConnected: false,
             activeProjectId: ''
@@ -1046,7 +1044,6 @@
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'pk-chickenstall-app';
         let db = null;
-        let auth = null;
         let unsubscribers = [];
 
         function setSyncIndicator(connected, projectId = '') {
@@ -1114,19 +1111,7 @@
                     ? `pk_sync_${Date.now()}`
                     : (getApps().length ? '[DEFAULT]' : 'pk_chickenstall_default');
                 const app = initializeApp(firebaseConfig, appName);
-                auth = getAuth(app);
                 db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-                state.user = auth.currentUser;
-                if (!state.user) {
-                    setSyncIndicator(false);
-                    return false;
-                }
 
                 setSyncIndicator(true, firebaseConfig.projectId || '');
 
@@ -1653,7 +1638,7 @@
 
             // Attempt cloud sync if configured
             try {
-                if (db && state.user) {
+                if (db) {
                     await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), orderData);
                 }
             } catch (e) {
@@ -1817,7 +1802,7 @@
             try {
                 localStorage.setItem(FIREBASE_CONFIG_STORAGE_KEY, JSON.stringify(parsedCfg));
                 const ok = await initFirebase(parsedCfg);
-                if (ok && db && state.user) {
+                if (ok && db) {
                     for (const prod of state.products) {
                         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod, { merge: true });
                     }
@@ -1840,8 +1825,6 @@
             document.getElementById('firebaseConfigInput').value = '';
             cleanupListeners();
             db = null;
-            auth = null;
-            state.user = null;
             setSyncIndicator(false);
             showFirebaseConfigMsg('Switched to Local Mode (saved on this device only).', false);
             showToast('Local Mode Enabled');
@@ -1880,7 +1863,7 @@
             try {
                 state.adminPassword = next;
                 try { localStorage.setItem(PASS_STORAGE_KEY, next); } catch (_) {}
-                if (db && state.user) {
+                if (db) {
                     await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin'), {
                         password: next,
                         updatedAt: Date.now()
@@ -1953,7 +1936,7 @@
                 saveProductsLocally(updatedList);
                 renderAll();
 
-                if (db && state.user) {
+                if (db) {
                     for (const prod of updatedList) {
                         await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod, { merge: true });
                     }
@@ -2035,7 +2018,7 @@
 
             try {
                 const target = state.orders.find(o => o.orderId === orderId);
-                if (db && state.user && target && target.firestoreId) {
+                if (db && target && target.firestoreId) {
                     await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'orders', target.firestoreId), { status: newStatus });
                 }
             } catch (e) {
